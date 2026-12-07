@@ -1,0 +1,31 @@
+ESP32-S3-CAM 4-Wheel Obstacle-Avoidance Robot — Wiring
+
+WARNING: GPIO numbers are an example only.
+Verify against your exact board before wiring.
+
+=== MOTOR DRIVER (L298N) ===
+GPIO 1  -> IN1
+GPIO 2  -> IN2
+GPIO 42 -> IN3
+GPIO 41 -> IN4
+GND     -> GND (common)
+
+OUT1/OUT2 -> Left front + left rear motors (parallel)
+OUT3/OUT4 -> Right front + right rear motors (parallel)
+
+=== ULTRASONIC SENSOR (HC-SR04) ===
+VCC  -> regulated 5V
+GND  -> common GND
+TRIG -> GPIO 21
+ECHO -> GPIO 47 via voltage divider:
+
+  ECHO ----[ 1k ]----+---- GPIO 47
+                     |
+                   [ 2k ]
+                     |
+                    GND
+
+=== POWER ===
+ESP32-S3-CAM: USB-C or board-specified clean supply
+L298N motor supply: matched to motor voltage/current
+Common ground between all systems
